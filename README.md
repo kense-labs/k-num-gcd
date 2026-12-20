@@ -1,6 +1,6 @@
 # k-num-gcd
 
-K0173 · 整除与因数 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0173 · 整除与因数 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 欧几里得最大公约数、最小公倍数与贝祖系数求解器，支持负数与单零输入并显式拒绝双零未定义情形。
 
@@ -11,7 +11,7 @@ K0173 · 整除与因数 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import num_gcd;`：
 
 ```sh
-k add kense-labs/k-num-gcd --version "^0.1.0"
+k add kense-labs/k-num-gcd --version "^0.1.1"
 k lock
 k audit
 ```
