@@ -1,6 +1,6 @@
 package {
     name = "num_gcd"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0173 K 整除与因数 (基础库 / 精确数值)"

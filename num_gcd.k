@@ -1,6 +1,6 @@
 namespace num_gcd;
 import std;
-import .internal.core;
+import .internal.num_gcd_core;
 
 struct Bezout {
     g: i64 = 0,
@@ -18,7 +18,7 @@ fn gcd(a: i64, b: i64, out: i64&) -> i64 {
     if a == 0 && b == 0 {
         return 1;
     }
-    out = core::euclid_gcd(a, b);
+    out = num_gcd_core::euclid_gcd(a, b);
     return 0;
 }
 
@@ -29,7 +29,7 @@ fn extended_gcd(a: i64, b: i64, out: Bezout&) -> i64 {
     }
     var x: i64 = 0;
     var y: i64 = 0;
-    let g = core::ext_euclid(a, b, x, y);
+    let g = num_gcd_core::ext_euclid(a, b, x, y);
     out = Bezout { g: g, x: x, y: y };
     return 0;
 }
