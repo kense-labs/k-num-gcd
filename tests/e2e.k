@@ -15,5 +15,10 @@ fn main() {
 
     // 03: coprime integers have gcd 1
     assert(num_gcd::gcd(17, -23, g) == 0 && g == 1);
+
+    // 04: extended_gcd(0, 0) rejected & negative inputs normalize gcd > 0
+    assert(num_gcd::extended_gcd(0, 0, bz) == 1);
+    assert(num_gcd::extended_gcd(-35, -15, bz) == 0 && bz.g == 5 && (-35) * bz.x + (-15) * bz.y == 5);
+    assert(num_gcd::gcd_diagnostic(0) == "ok");
     print("E2E OK");
 }
