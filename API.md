@@ -3,8 +3,14 @@
 建议导入名为 `num_gcd`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-gcd(input, options) -> Result
-gcd_diagnostic(error) -> Diagnostic
+gcd(a: i64, b: i64, out: i64&) -> i64
+extended_gcd(a: i64, b: i64, out: Bezout&) -> i64
+lcm(a: i64, b: i64, out: i64&) -> i64
+is_coprime(a: i64, b: i64) -> bool
+is_divisible(a: i64, b: i64) -> bool
+divisor_count(n: i64) -> i64
+divisor_sum(n: i64) -> i64
+gcd_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |
