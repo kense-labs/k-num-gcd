@@ -1,20 +1,23 @@
 namespace num_gcd_core;
 import std;
 
-fn abs_i64(x: i64) -> i64 { return if x < 0 { -x } else { x }; }
+inline fn abs_i64(x: i64) -> i64 { return if x < 0 { -x } else { x }; }
 
-fn euclid_gcd(a_in: i64, b_in: i64) -> i64 {
+inline fn euclid_gcd(a_in: i64, b_in: i64) -> i64 {
     var a = abs_i64(a_in);
     var b = abs_i64(b_in);
+    if a == 0 || b == 0 { return a | b; }
+    let shift = ctz((a | b) as u64);
+    a >>= ctz(a as u64);
     while b != 0 {
-        let t = a % b;
-        a = b;
-        b = t;
+        b >>= ctz(b as u64);
+        if a > b { let t = a; a = b; b = t; }
+        b -= a;
     }
-    return a;
+    return a << shift;
 }
 
-fn ext_euclid(a: i64, b: i64, x_out: i64&, y_out: i64&) -> i64 {
+inline fn ext_euclid(a: i64, b: i64, x_out: i64&, y_out: i64&) -> i64 {
     var old_r = a;
     var r = b;
     var old_s: i64 = 1;

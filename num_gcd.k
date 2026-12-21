@@ -8,12 +8,12 @@ struct Bezout {
     y: i64 = 0,
 }
 
-fn gcd_diagnostic(rc: i64) -> const u8[:] {
+inline fn gcd_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "gcd(0, 0) is undefined";
 }
 
-fn gcd(a: i64, b: i64, out: i64&) -> i64 {
+inline fn gcd(a: i64, b: i64, out: i64&) -> i64 {
     out = 0;
     if a == 0 && b == 0 {
         return 1;
@@ -22,7 +22,7 @@ fn gcd(a: i64, b: i64, out: i64&) -> i64 {
     return 0;
 }
 
-fn extended_gcd(a: i64, b: i64, out: Bezout&) -> i64 {
+inline fn extended_gcd(a: i64, b: i64, out: Bezout&) -> i64 {
     out = Bezout { .. };
     if a == 0 {
         if b == 0 { return 1; }
