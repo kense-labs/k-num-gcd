@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `d1d3a992aff1d3c3c8481eb0f17d4ad7faea17d6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `8ea071e625b289c46d4aee75025ba8b0c1d17bef`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为欧几里得最大公约数、最小公倍数与贝祖系数求解器，支持负数与单零输入并显式拒绝双零未定义情形。
-- [独立判据及枚举](model.k) 生成 25 个观察值，期望为真的有 24 个，为假的有 1 个。
+- [独立判据及枚举](model.k) 生成 51 个观察值，期望为真的有 49 个，为假的有 2 个。
 - 输入边界为整数对 a, b 在 {-6,-4,0,3,6} 的全组合，核对双零拒绝、gcd 整除双方与贝祖恒等式 a*x + b*y == g。
-- 契约文件 SHA-256 为 `3233e3d40b674c0368e6817f1f0659c4ff142906a73cfaafe1e463b0c8c9af21`。
+- 契约文件 SHA-256 为 `952f232b7a9fbcb2dc624a393935d12225a746f40be7f2e057836e5c34f755b1`。
 
 ## 结果
 
 ```text
-states: 49 generated, 25 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=24 Evaluate=24
+states: 101 generated, 51 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=50 Evaluate=50
 VERDICT: PASS
-states: 51 generated, 26 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=25 Evaluate=25
+states: 103 generated, 52 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=51 Evaluate=51
 VERDICT: PASS
 ```
 
@@ -21,7 +21,11 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if a == 0 && b == 0` 改为 `if a == 0 || b == 0` 后，第 2 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    out = 0;
+    if a == 0 && b == 0 {
+        return 1;` 改为 `    out = 0;
+    if a == 0 || b == 0 {
+        return 1;` 后，第 2 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
